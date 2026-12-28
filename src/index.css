@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lora", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f6f8f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef2f0;
+  --color-ink: #14231d;
+  --color-ink-secondary: #495952;
+  --color-ink-muted: #66756f;
+  --color-line: #dce2de;
+  --color-line-strong: #c4cec8;
+  --color-brand: #0e5a3e;
+  --color-brand-hover: #0a4630;
+  --color-brand-soft: #e9f2ee;
+  --color-brass: #946b24;
+  --color-status-approved: #136a42;
+  --color-status-pending: #8a6319;
+  --color-status-revision: #a8421b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

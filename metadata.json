@@ -1,0 +1,6 @@
+{
+  "name": "Administrasi Kurikulum SMP Islam Al Azhar 26",
+  "description": "Portal pengumpulan, verifikasi, dan pemantauan administrasi guru bidang kurikulum SMP Islam Al Azhar 26 berbasis Firebase dan siap terbit di Netlify.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

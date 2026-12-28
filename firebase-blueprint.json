@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "SemesterConfig": {
+      "title": "SemesterConfig",
+      "description": "Pengaturan tahun ajaran aktif, semester, tenggat pengumpulan, dan daftar kategori wajib kurikulum.",
+      "type": "object",
+      "properties": {
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "deadlineIso": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "announcement": { "type": "string", "maxLength": 600 },
+        "requiredCategories": { "type": "array", "description": "Maksimal 12 kategori wajib." },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["academicYear", "semester", "deadlineIso", "announcement", "requiredCategories", "updatedAt", "updatedByUid"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Daftar koordinator bidang kurikulum dan staf aktif dengan akses dasbor pemantauan.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["koordinator", "staf"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "createdAt"]
+    },
+    "StaffAllowlistEntry": {
+      "title": "StaffAllowlistEntry",
+      "description": "Email staf kurikulum yang diizinkan masuk ke panel admin saat autentikasi Google.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["koordinator", "staf"] },
+        "addedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "fullName", "role", "addedByUid", "createdAt"]
+    },
+    "TeacherRosterEntry": {
+      "title": "TeacherRosterEntry",
+      "description": "Direktori induk guru non-PII (NIG, nama, mapel, jenjang) yang dikelola bidang kurikulum.",
+      "type": "object",
+      "properties": {
+        "nig": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "gradeLevel": { "type": "string", "enum": ["Kelas 7", "Kelas 8", "Kelas 9", "Semua Jenjang"] },
+        "homeroomClass": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["nig", "fullName", "subject", "gradeLevel", "homeroomClass", "active", "updatedAt", "updatedByUid"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Profil guru terverifikasi dengan isolasi PII (email) berbasis UID Firebase Auth.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nig": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "gradeLevel": { "type": "string", "enum": ["Kelas 7", "Kelas 8", "Kelas 9", "Semua Jenjang"] },
+        "homeroomClass": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["guru"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "nig", "subject", "gradeLevel", "homeroomClass", "role", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Rekaman metadata dokumen administrasi guru tanpa payload biner besar.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherNig": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "gradeLevel": { "type": "string", "enum": ["Kelas 7", "Kelas 8", "Kelas 9", "Semua Jenjang"] },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "category": { "type": "string", "enum": ["atp_silabus", "modul_ajar", "prota_promes", "kisi_kisi", "bank_soal", "jurnal_mengajar", "kokurikuler_p5", "wali_ekskul"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "storageType": { "type": "string", "enum": ["link", "attachment"] },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileSizeBytes": { "type": "number" },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "hasAttachment": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "revision", "approved"] },
+        "reviewNote": { "type": "string", "maxLength": 1000 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 120 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "teacherNig", "teacherName", "subject", "gradeLevel", "academicYear", "semester", "category", "title", "description", "storageType", "externalUrl", "fileName", "fileSizeBytes", "mimeType", "hasAttachment", "status", "reviewNote", "reviewedByUid", "reviewedByName", "createdAt", "updatedAt"]
+    },
+    "SubmissionFile": {
+      "title": "SubmissionFile",
+      "description": "Lampiran berkas terpisah berukuran ringkas (maks 500 KB) agar query daftar submissions tetap ringan.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fileSizeBytes": { "type": "number" },
+        "dataBase64": { "type": "string", "minLength": 1, "maxLength": 720000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "fileName", "mimeType", "fileSizeBytes", "dataBase64", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/SemesterConfig" },
+      "description": "Konfigurasi periode akademik dan daftar dokumen wajib kurikulum."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Daftar UID admin koordinator dan staf kurikulum."
+    },
+    "/staff_allowlist/{staffKey}": {
+      "schema": { "$ref": "#/entities/StaffAllowlistEntry" },
+      "description": "Daftar izin email staf kurikulum yang dapat mengakses dasbor pemantauan."
+    },
+    "/teacher_roster/{nigKey}": {
+      "schema": { "$ref": "#/entities/TeacherRosterEntry" },
+      "description": "Direktori induk guru non-PII (NIG, nama, mapel)."
+    },
+    "/teacher_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Profil pribadi guru terverifikasi dengan isolasi email PII."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Metadata dokumen administrasi guru dan status verifikasi."
+    },
+    "/submission_files/{submissionId}": {
+      "schema": { "$ref": "#/entities/SubmissionFile" },
+      "description": "Payload berkas lampiran terpisah untuk unduhan langsung."
+    }
+  }
+}
